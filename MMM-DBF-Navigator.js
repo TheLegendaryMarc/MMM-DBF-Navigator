@@ -7,6 +7,7 @@ Module.register("MMM-DBF-Navigator", {
     updateInterval: 10 * 1000, // 10 seconds
     showMessages: true,
     maxMessages: 3,
+    colored: false, // true: show delays red, punctual departures green and messages orange
     stations: [] // Example: [{ from: "Berlin Hbf", via: "Leipzig Hbf" }, { from: "München Hbf", via: "Nürnberg Hbf" }] 
   },
 
@@ -32,13 +33,17 @@ Module.register("MMM-DBF-Navigator", {
   },
 
 
+  getHeader() {
+    return this.data.header || this.mapFromToDisplayName(this.config);
+  },
+
   getTemplate: function () {
     return "mmm-dbf-navigator.njk";
   },
 
   getTemplateData: function () {
     return {
-      from: this.mapFromToDisplayName(this.config),
+      colored: this.config.colored,
       header: {
         train: this.translate("train"),
         destination: this.translate("destination"),
