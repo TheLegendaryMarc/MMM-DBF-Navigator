@@ -13,7 +13,7 @@
     </thead>
     <tbody>
       {% for train in trains %}
-        <tr class="normal{{ " dbf-navigator-cancelled" if train.cancelled else "" }}">
+        <tr class="normal{{ " dbf-navigator-cancelled" if train.cancelled else "" }}" style="opacity: {{ train.opacity }}">
           {% if displayFromColumn %}
             <td class="dimmed">{{ train.from }}</td>
           {% endif %}
@@ -34,7 +34,7 @@
           <td class="light dimmed align-right">{{ train.relativeTime }}</td>
         </tr>
         {% if train.messages.length > 0 %}
-          <tr class="dbf-navigator-messages xsmall dimmed">
+          <tr class="dbf-navigator-messages xsmall dimmed" style="opacity: {{ train.opacity }}">
             <td colspan="{{ columnCount }}">{{ train.messages | join(" · ") }}</td>
           </tr>
         {% endif %}

@@ -72,6 +72,8 @@ let config = {
 | `updateInterval`| number   | No        | `10000`         | `updateInterval: 30000`                                                 | (Optional) How often to update the departures, in milliseconds.                              |
 | `showMessages`  | boolean  | No        | `true`          | `showMessages: false`                                                   | (Optional) Show additional information (delay reasons, missing cars, etc.) below each train, regardless of delay. |
 | `maxMessages`   | number   | No        | `3`             | `maxMessages: 1`                                                        | (Optional) Maximum number of messages shown per train (newest first).                        |
+| `fade`          | boolean  | No        | `true`          | `fade: false`                                                           | (Optional) Fade the list out towards the bottom, like the default MagicMirror² modules.      |
+| `fadePoint`     | number   | No        | `0.25`          | `fadePoint: 0.5`                                                        | (Optional) Where the fade starts, as a fraction of the list (0 = top, 1 = no fade).          |
 | `colored`       | boolean  | No        | `false`         | `colored: true`                                                         | (Optional) Color delays red, on-time departures green and messages orange. By default the module uses the plain white/grey look of the MagicMirror² default modules. |
 
 \* **Note:** Either `from` or `stations` must be provided.

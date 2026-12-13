@@ -7,6 +7,8 @@ Module.register("MMM-DBF-Navigator", {
     updateInterval: 10 * 1000, // 10 seconds
     showMessages: true,
     maxMessages: 3,
+    fade: true, // fade out the list towards the bottom, like the default MagicMirror modules
+    fadePoint: 0.25, // start fading at 1/4th of the list
     colored: false, // true: show delays red, punctual departures green and messages orange
     stations: [] // Example: [{ from: "Berlin Hbf", via: "Leipzig Hbf" }, { from: "München Hbf", via: "Nürnberg Hbf" }] 
   },
@@ -99,6 +101,20 @@ Module.register("MMM-DBF-Navigator", {
         messages: this.config.showMessages ? (item.infoMessages || []).slice(0, this.config.maxMessages) : [],
       }
     }).slice(0, Math.min(this.config.maxSize, response.departures.length))
+      .map((train, index, trains) => ({ ...train, opacity: this.calculateOpacity(index, trains.length) }))
+  },
+
+  // Same fade calculation as the default calendar module
+  calculateOpacity(index, count) {
+    if (!this.config.fade || this.config.fadePoint >= 1) {
+      return 1
+    }
+    const startFade = count * Math.max(this.config.fadePoint, 0)
+    const fadeSteps = count - startFade
+    if (index < startFade || fadeSteps <= 0) {
+      return 1
+    }
+    return 1 - (1 / fadeSteps) * (index - startFade)
   },
 
   calculateRealDeparture(timeString, delayMinutes) {
