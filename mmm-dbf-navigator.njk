@@ -1,44 +1,44 @@
-<div class="dbf-navigator-container">
-  <h2>{{from}}</h1>
-  <table class="dbf-navigator-table">
+<div class="dbf-navigator{{ " dbf-navigator-colored" if colored else "" }}">
+  <table class="small">
     <thead>
-      <tr>
+      <tr class="xsmall dimmed">
         {% if displayFromColumn %}
           <th>{{header.from}}</th>
         {% endif %}
         <th>{{header.train}}</th>
         <th>{{header.destination}}</th>
         <th>{{header.departure}}</th>
-        <th>{{header.in}}</th>
+        <th class="align-right">{{header.in}}</th>
       </tr>
     </thead>
     <tbody>
       {% for train in trains %}
-        <tr class="{{ "dbf-navigator-cancelled" if train.cancelled else "" }}">
+        <tr class="normal{{ " dbf-navigator-cancelled" if train.cancelled else "" }}">
           {% if displayFromColumn %}
-            <td>{{ train.from }}</td>
+            <td class="dimmed">{{ train.from }}</td>
           {% endif %}
           <td>{{ train.name }}</td>
-          <td>{{ train.destination }}</td>
-          <td>
+          <td class="bright">{{ train.destination }}</td>
+          <td class="light">
             {{ train.scheduledDeparture }}
             {% if train.delay > 0 %}
-              <span class="dbf-navigator-delay">+{{train.delay}}</span>
+              <span class="dbf-navigator-delay bright regular">+{{train.delay}}</span>
             {% endif %}
             {% if train.showRealDeparture %}
               <br/>
-              <span class="{{ "dbf-navigator-delay" if train.delay > 8 else "dbf-navigator-realdeparture" }}">
+              <span class="{{ "dbf-navigator-delay bright" if train.delay > 8 else "dbf-navigator-realdeparture" }}">
                 {{ train.realDeparture }}
               </span>
             {% endif %}
           </td>
-          <td>({{ train.relativeTime }})</td>
+          <td class="light dimmed align-right">{{ train.relativeTime }}</td>
         </tr>
         {% if train.messages.length > 0 %}
-          <tr class="dbf-navigator-messages">
+          <tr class="dbf-navigator-messages xsmall dimmed">
             <td colspan="{{ columnCount }}">{{ train.messages | join(" · ") }}</td>
           </tr>
         {% endif %}
       {% endfor %}
     </tbody>
   </table>
+</div>
